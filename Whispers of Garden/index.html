@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Whispers of the Garden | Protótipo de Jason</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main id="app">
+        <canvas id="game-viewport"></canvas>
+        
+        <!-- UI Layer -->
+        <div id="ui-layer">
+            <!-- HUD -->
+            <header id="hud">
+                <div class="player-card">
+
+                    <div class="stats">
+                        <span class="label">Ethan</span>
+                        <div class="bar-container hp">
+                            <div id="hp-bar" class="fill" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div id="toast-container"></div>
+            </header>
+
+            <!-- Combat Interface -->
+            <section id="combat-screen" class="hidden">
+                <div class="combat-log" id="combat-log">Aproxime-se do Guardião para lutar...</div>
+                <div class="action-grid">
+                    <button id="btn-strike" class="btn-action primary">Ataque Tático</button>
+                    <button id="btn-guard" class="btn-action">Defender</button>
+                    <button id="btn-item" class="btn-action">Usar Item</button>
+                    <button id="btn-flee" class="btn-action danger">Fugir</button>
+                </div>
+            </section>
+
+            <!-- Mobile Controls -->
+            <nav id="mobile-pad">
+                <div class="d-pad">
+                    <button id="m-left">←</button>
+                    <button id="m-right">→</button>
+                </div>
+                <div class="actions">
+                    <button id="m-jump">Pular</button>
+                    <button id="m-action">Ação</button>
+                </div>
+            </nav>
+
+            <!-- Victory Modal -->
+            <div id="victory-modal" class="modal hidden">
+                <div class="modal-content">
+                    <h2>Vitória!</h2>
+                    <p>O Guardião da Floresta foi derrotado. Jason cumpriu sua promessa.</p>
+                    <button onclick="location.reload()">Reiniciar Jornada</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+:root {
+    --primary: #9b59b6;
+    --primary-dark: #8e44ad;
+    --success: #2ecc71;
+    --danger: #e74c3c;
+    --bg-dark: #0f0f1a;
+    --glass: rgba(15, 15, 26, 0.85);
+    --border: rgba(255, 255, 255, 0.1);
+    --text: #ecf0f1;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', 'Inter', sans-serif; }
+
+body {
+    background: var(--bg-dark);
+    color: var(--text);
+    overflow: hidden;
+    height: 100vh;
+}
+
+#app {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#game-viewport {
+    width: 100%;
+    height: 100%;
+    background: #000;
+}
+
+#ui-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+#ui-layer * { pointer-events: auto; }
+
+/* HUD */
+#hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.player-card {
+    background: var(--glass);
+    padding: 15px 25px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.avatar {
+    width: 50px;
+    height: 50px;
+    background: var(--primary);
+    border-radius: 50%;
+    border: 2px solid white;
+}
+
+.stats .label { font-weight: 600; font-size: 0.9rem; letter-spacing: 1px; }
+
+.bar-container {
+    width: 180px;
+    height: 8px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    margin-top: 6px;
+    overflow: hidden;
+}
+
+.bar-container.hp .fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--danger), #f1c40f);
+    transition: width 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Combat Screen */
+#combat-screen {
+    background: var(--glass);
+    max-width: 600px;
+    margin: 0 auto;
+    border-radius: 24px;
+    padding: 25px;
+    border: 2px solid var(--primary);
+    backdrop-filter: blur(20px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    animation: slideUp 0.5s ease-out;
+}
+
+.combat-log {
+    background: rgba(0,0,0,0.4);
+    padding: 15px;
+    border-radius: 12px;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: #bdc3c7;
+    min-height: 50px;
+}
+
+.action-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.btn-action {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    color: white;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-action:hover {
+    background: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(155, 89, 182, 0.4);
+}
+
+.btn-action.primary { background: var(--primary); }
+.btn-action.danger:hover { background: var(--danger); }
+
+/* Mobile Pad */
+#mobile-pad {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    opacity: 0.8;
+}
+
+.d-pad, .actions { display: flex; gap: 20px; }
+
+#mobile-pad button {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    color: white;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal-content {
+    background: var(--glass);
+    padding: 40px;
+    border-radius: 30px;
+    text-align: center;
+    border: 1px solid var(--primary);
+    max-width: 400px;
+}
+
+.modal-content h2 { font-size: 2.5rem; margin-bottom: 15px; color: var(--success); }
+.modal-content button {
+    margin-top: 25px;
+    padding: 12px 30px;
+    background: var(--primary);
+    border: none;
+    color: white;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.hidden { display: none !important; }
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 1024px) {
+    #mobile-pad { display: none; }
+}
